@@ -1,0 +1,45 @@
+{
+  "name": "@genesis-zeitnus/3d",
+  "version": "0.1.0",
+  "description": "Genesis-Zeitnus 3D Visualization — Spec-Indexer + FOT + CredoSet visualization with React Three Fiber, force-directed layout, progressive loading, LOD, triaxial detail panel.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/**/*.test.ts",
+    "test:coverage": "node --test --experimental-test-coverage tests/**/*.test.ts",
+    "dev": "tsx watch src/index.ts",
+    "verify:triaxial": "vitest run --config vitest.triaxial.config.ts"
+  },
+  "dependencies": {
+    "@genesis-zeitnus/core": "workspace:*",
+    "zod": "^3.22.0",
+    "fast-check": "^3.15.0",
+    "three": "^0.160.0",
+    "@react-three/fiber": "^8.15.0",
+    "@react-three/drei": "^9.92.0",
+    "d3-force-3d": "^3.0.5"
+  },
+  "devDependencies": {
+    "@genesis-zeitnus/types": "workspace:*",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0",
+    "tsx": "^4.7.0",
+    "@types/three": "^0.160.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

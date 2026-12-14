@@ -1,0 +1,48 @@
+{
+  "name": "@genesis-zeitnus/core",
+  "version": "0.1.0",
+  "description": "Genesis-Zeitnus-Bot Core — Types, valueDual (anfibio), model, ops. Adapted from @hscsg/arm-core (Apache-2.0).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./lib/valueDual": {
+      "types": "./dist/lib/valueDual.d.ts",
+      "import": "./dist/lib/valueDual.js"
+    },
+    "./core/model": {
+      "types": "./dist/core/model.d.ts",
+      "import": "./dist/core/model.js"
+    },
+    "./core/ops": {
+      "types": "./dist/core/ops.d.ts",
+      "import": "./dist/core/ops.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/**/*.test.ts",
+    "test:coverage": "node --test --experimental-test-coverage tests/**/*.test.ts",
+    "dev": "tsx watch src/index.ts"
+  },
+  "dependencies": {
+    "zod": "^3.22.0",
+    "fast-check": "^3.15.0"
+  },
+  "devDependencies": {
+    "@genesis-zeitnus/types": "workspace:*",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0",
+    "tsx": "^4.7.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

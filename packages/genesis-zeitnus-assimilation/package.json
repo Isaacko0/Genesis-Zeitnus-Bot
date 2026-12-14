@@ -1,0 +1,38 @@
+{
+  "name": "@genesis-zeitnus/assimilation",
+  "version": "0.1.0",
+  "description": "Genesis-Zeitnus Assimilation Pipeline — 8 fases automatizadas (backup, transducción, license, integration, γ-CARMIS gate, MJ isomorphism, limits scan, lab verification, commit/tag/zenodo).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/**/*.test.ts",
+    "test:coverage": "node --test --experimental-test-coverage tests/**/*.test.ts",
+    "dev": "tsx watch src/index.ts",
+    "verify:triaxial": "vitest run --config vitest.triaxial.config.ts"
+  },
+  "dependencies": {
+    "@genesis-zeitnus/core": "workspace:*",
+    "zod": "^3.22.0",
+    "fast-check": "^3.15.0"
+  },
+  "devDependencies": {
+    "@genesis-zeitnus/types": "workspace:*",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0",
+    "tsx": "^4.7.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

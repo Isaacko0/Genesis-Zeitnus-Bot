@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@genesis-zeitnus/*": ["packages/*/src"],
+      "@genesis-zeitnus/skills/*": ["skills/*/src"]
+    }
+  },
+  "include": ["packages/**/*", "skills/**/*", "src/**/*"],
+  "exclude": ["node_modules", "dist", "build"]
+}

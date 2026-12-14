@@ -1,0 +1,37 @@
+{
+  "name": "genesis-zeitnus-bot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fusion Genesis Zero Bot + Marca-Blanca-Zeitnus: autonomous assimilation bot with HSCSG kernel",
+  "scripts": {
+    "dev": "concurrently \"pnpm:dev:*\"",
+    "dev:telegram": "pnpm --filter genesis-zeitnus-telegram dev",
+    "dev:brain": "pnpm --filter genesis-zeitnus-brain dev",
+    "dev:orchestration": "pnpm --filter genesis-zeitnus-orchestration dev",
+    "dev:assimilation": "pnpm --filter genesis-zeitnus-assimilation dev",
+    "dev:ame": "pnpm --filter genesis-zeitnus-ame dev",
+    "dev:3d": "pnpm --filter genesis-zeitnus-3d dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "verify:triaxial": "pnpm --filter genesis-zeitnus-telegram verify:triaxial && pnpm --filter genesis-zeitnus-brain verify:triaxial && pnpm --filter genesis-zeitnus-orchestration verify:triaxial && pnpm --filter genesis-zeitnus-assimilation verify:triaxial && pnpm --filter genesis-zeitnus-ame verify:triaxial && pnpm --filter genesis-zeitnus-3d verify:triaxial",
+    "db:push": "pnpm --filter genesis-zeitnus-brain db:push",
+    "db:studio": "pnpm --filter genesis-zeitnus-brain db:studio"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0",
+    "eslint": "^8.55.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "tsx": "^4.7.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.10.0"
+}
