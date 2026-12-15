@@ -9,58 +9,45 @@
  * es agnóstica a la unidad.
  *
  * Adaptado de @hscsg/arm-core/lib/valueDual.ts (Apache-2.0)
- * Aplicado en DeseOS/Contento.pro + Genesis-Zeitnus-Bot
  */
 
 export type MonetaryMode = "postmonetario" | "conectado";
 
 export interface PriceParityOracle {
-  /** USD per 1 ZNU (or CaaS unit) */
   znuToUsd: number;
-  /** USD per 1 CaaS (if different from ZNU) */
   caasToUsd?: number;
-  /** Timestamp of the oracle reading */
   at: string;
-  /** Source of the oracle (e.g., "zeitnus-mainnet", "manual", "mock") */
   source: string;
 }
 
 export interface DualValue {
-  /** Value in postmonetario units (ZNU/CaaS) */
   znu: number;
-  /** Value in USD (when mode === "conectado" and oracle available) */
   usd?: number;
-  /** Formatted label for display */
   label: string;
-  /** Raw numeric value in the current mode's primary unit */
   primary: number;
-  /** Primary unit label ("ZNU" | "USD" | "CaaS") */
   primaryUnit: string;
 }
 
 export interface DualValueConfig {
-  /** Current monetary mode */
-  mode: MonetaryMode;
-  /** Price parity oracle (required for "conectado" mode) */
-  oracle?: PriceParityOracle;
-  /** Default ZNU/USD rate if oracle unavailable (fallback) */
+  mode: "postmonetario" | "conectado";
+  oracle?: { znuToUsd: number; caasToUsd?: number; at: string; source: string };
   fallbackRate?: number;
-  /** Precision for display */
   precision?: number;
 }
 
-/**
- * Convert a ZNU/CaaS value to dual representation based on current mode and oracle.
- * The core logic is mode-agnostic; only the presentation layer changes.
- */
-export function toDualValue(znu: number, config: DualValueConfig): DualValue {
+export function toDualValue(znu: number, config: { mode: "postmonetario" | "conectado"; oracle?: { znuToUsd: number; caasToUsd?: number; at: string; source: string }; fallbackRate?: number; precision?: number }): {
+  znu: number;
+  usd?: number;
+  label: string;
+  primary: number;
+  primaryUnit: string;
+} {
   const precision = config.precision ?? 2;
   const mode = config.mode;
   const oracle = config.oracle;
-  const fallbackRate = config.fallbackRate ?? 1.0; // 1 ZNU = 1 USD fallback
+  const fallbackRate = config.fallbackRate ?? 1.0;
 
   if (mode === "postmonetario" || !oracle) {
-    // Postmonetario mode: primary unit is ZNU, no USD conversion
     return {
       znu,
       usd: undefined,
@@ -70,8 +57,7 @@ export function toDualValue(znu: number, config: DualValueConfig): DualValue {
     };
   }
 
-  // Conectado mode: convert using oracle
-  const rate = oracle.znuToUsd ?? fallbackRate;
+  const rate = oracle.znuToUsd ?? config.fallbackRate ?? 1.0;
   const usd = znu * rate;
 
   return {
@@ -83,114 +69,44 @@ export function toDualValue(znu: number, config: DualValueConfig): DualValue {
   };
 }
 
-/**
- * Convert USD to ZNU (for input in conectado mode)
- */
-export function usdToZnu(usd: number, oracle?: PriceParityOracle, fallbackRate = 1.0): number {
+export function usdToZnu(usd: number, oracle?: { znuToUsd: number; caasToUsd?: number; at: string; source: string }, fallbackRate = 1.0): number {
   const rate = oracle?.znuToUsd ?? fallbackRate;
   return rate > 0 ? usd / rate : usd * fallbackRate;
 }
 
-/**
- * Convert CaaS to ZNU (if CaaS oracle available)
- */
-export function caasToZnu(caas: number, oracle?: PriceParityOracle): number {
+export function caasToZnu(caas: number, oracle?: { znuToUsd: number; caasToUsd?: number; at: string; source: string }): number {
   if (oracle?.caasToUsd && oracle.znuToUsd) {
     const usd = caas * oracle.caasToUsd;
     return usd / oracle.znuToUsd;
   }
-  return caas; // 1:1 fallback
+  return caas;
 }
 
-/**
- * Format a value for display in the current mode.
- * Used by UI components to render monetary values consistently.
- */
-export function formatDual(value: number, config: DualValueConfig, options: { showBoth?: boolean } = {}): string {
-  const dual = toDualValue(value, config);
-  if (options.showBoth && dual.usd !== undefined) {
-    return `${dual.label} ≈ ${dual.znu.toFixed(config.precision ?? 2)} ZNU`;
+export function formatDual(value: number, config: { mode: "postmonetario" | "conectado"; oracle?: { znuToUsd: number; caasToUsd?: number; at: string; source: string }; fallbackRate?: number; precision?: number }, options: { showBoth?: boolean } = {}): string {
+  const precision = config.precision ?? 2;
+  const mode = config.mode;
+  const oracle = config.oracle;
+  const fallbackRate = config.fallbackRate ?? 1.0;
+
+  if (mode === "postmonetario" || !oracle) {
+    const label = `${value.toLocaleString(undefined, { minimumFractionDigits: precision, maximumFractionDigits: precision })} ZNU`;
+    return options.showBoth ? `${label} ≈ ${value.toFixed(precision)} ZNU` : label;
   }
-  return dual.label;
+
+  const rate = oracle.znuToUsd ?? fallbackRate;
+  const usd = value * rate;
+  const label = `$${usd.toLocaleString(undefined, { minimumFractionDigits: precision, maximumFractionDigits: precision })} USD (${value.toFixed(precision)} ZNU)`;
+  return options.showBoth ? `${label} ≈ ${value.toFixed(precision)} ZNU` : label;
 }
 
-/**
- * Account ARR in dual mode
- */
-export interface DualAccountMetrics {
-  arr: DualValue;
-  health: number | null;      // 0-100, mode-agnostic
-  fit: number | null;         // 0-100, mode-agnostic
-  sourceConfidence: number | null; // 0-100, mode-agnostic
-}
-
-/**
- * Deal value in dual mode
- */
-export interface DualDealMetrics {
-  value: DualValue;
-  probability: number;        // 0-100, mode-agnostic
-}
-
-/**
- * Compute dual-mode account metrics
- */
-export function computeDualAccountMetrics(
-  arr: number,
-  health: number | null,
-  fit: number | null,
-  sourceConfidence: number | null,
-  config: DualValueConfig
-): DualAccountMetrics {
-  return {
-    arr: toDualValue(arr, config),
-    health,
-    fit,
-    sourceConfidence,
-  };
-}
-
-/**
- * Compute dual-mode deal metrics
- */
-export function computeDualDealMetrics(
-  value: number,
-  probability: number,
-  config: DualValueConfig
-): DualDealMetrics {
-  return {
-    value: toDualValue(value, config),
-    probability,
-  };
-}
-
-/**
- * Weighted pipeline in dual mode
- */
-export function computeDualWeightedPipeline(
-  deals: Array<{ value: number; probability: number }>,
-  config: DualValueConfig
-): DualValue {
-  const totalZnu = deals.reduce((sum, d) => sum + (d.value * d.probability) / 100, 0);
-  return toDualValue(totalZnu, config);
-}
-
-/**
- * Default oracle for testing/development
- */
-export const MOCK_ORACLE: PriceParityOracle = {
-  znuToUsd: 2.5, // 1 ZNU = 2.5 USD (example rate)
+export const MOCK_ORACLE = {
+  znuToUsd: 2.5,
   caasToUsd: 1.0,
   at: new Date().toISOString(),
   source: "mock",
 };
 
-/**
- * Mode detection from environment/store
- */
-export function detectModeFromEnv(): MonetaryMode {
-  // In browser: check localStorage or URL param
-  // In Node: check env var or config file
+export function detectModeFromEnv(): "postmonetario" | "conectado" {
   if (typeof process !== "undefined" && process.env?.ARM_MODE === "conectado") {
     return "conectado";
   }
@@ -200,13 +116,10 @@ export function detectModeFromEnv(): MonetaryMode {
     const stored = localStorage.getItem("arm:mode");
     if (stored === "conectado") return "conectado";
   }
-  return "postmonetario"; // Default HSCSG mode
+  return "postmonetario";
 }
 
-/**
- * Create config from mode and optional oracle
- */
-export function createDualConfig(mode: MonetaryMode, oracle?: PriceParityOracle): DualValueConfig {
+export function createDualConfig(mode: "postmonetario" | "conectado", oracle?: { znuToUsd: number; caasToUsd?: number; at: string; source: string }) {
   return {
     mode,
     oracle,

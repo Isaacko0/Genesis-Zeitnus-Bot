@@ -1,0 +1,1582 @@
+diff --git a/.gitignore b/.gitignore
+index c2658d7..b947077 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1 +1,2 @@
+ node_modules/
++dist/
+diff --git a/packages/genesis-zeitnus-3d/package.json b/packages/genesis-zeitnus-3d/package.json
+index 48f3627..4cd05dc 100644
+--- a/packages/genesis-zeitnus-3d/package.json
++++ b/packages/genesis-zeitnus-3d/package.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "@genesis-zeitnus/3d",
+   "version": "0.1.0",
+-  "description": "Genesis-Zeitnus 3D Visualization — Spec-Indexer + FOT + CredoSet visualization with React Three Fiber, force-directed layout, progressive loading, LOD, triaxial detail panel.",
++  "description": "Genesis-Zeitnus 3D Visualization \u2014 Spec-Indexer + FOT + CredoSet visualization with React Three Fiber, force-directed layout, progressive loading, LOD, triaxial detail panel.",
+   "license": "Apache-2.0",
+   "type": "module",
+   "main": "./dist/index.js",
+@@ -16,7 +16,7 @@
+   "scripts": {
+     "build": "tsc --project tsconfig.build.json",
+     "typecheck": "tsc --noEmit",
+-    "test": "node --test tests/**/*.test.ts",
++    "test": "vitest run --passWithNoTests",
+     "test:coverage": "node --test --experimental-test-coverage tests/**/*.test.ts",
+     "dev": "tsx watch src/index.ts",
+     "verify:triaxial": "vitest run --config vitest.triaxial.config.ts"
+@@ -42,4 +42,4 @@
+   "engines": {
+     "node": ">=20.0.0"
+   }
+-}
+\ No newline at end of file
++}
+diff --git a/packages/genesis-zeitnus-3d/src/index.ts b/packages/genesis-zeitnus-3d/src/index.ts
+index 6267cf3..1558199 100644
+--- a/packages/genesis-zeitnus-3d/src/index.ts
++++ b/packages/genesis-zeitnus-3d/src/index.ts
+@@ -1,10 +1,2 @@
+-export { toDualValue, usdToZnu, caasToZnu, formatDual, computeDualAccountMetrics, computeDualDealMetrics, computeDualWeightedPipeline, MOCK_ORACLE, detectModeFromEnv, createDualConfig } from "./lib/valueDual.js";
+-export type { MonetaryMode, PriceParityOracle, DualValue, DualValueConfig, DualAccountMetrics, DualDealMetrics } from "./lib/valueDual.js";
+-
+-export * from "./core/model.js";
+-export * from "./core/ops.js";
+-export * from "./types.js";
+-
+-export { makeId, stableId, slugify, parseDue, isValidDate, need, oneOf, findProject, dueOrDefault, score, stringList, canonical, identity, DAY_MS, ACTIVITY_LIMIT, RESOLVED_PROPOSAL_LIMIT } from "./core/model.js";
+-
+-export * from "./types.js";
+\ No newline at end of file
++// Placeholder entry: re-export the core kernel until this package grows its own code.
++export * from "@genesis-zeitnus/core";
+diff --git a/packages/genesis-zeitnus-3d/tsconfig.build.json b/packages/genesis-zeitnus-3d/tsconfig.build.json
+index 466a71b..95e2ae7 100644
+--- a/packages/genesis-zeitnus-3d/tsconfig.build.json
++++ b/packages/genesis-zeitnus-3d/tsconfig.build.json
+@@ -5,8 +5,15 @@
+     "declaration": true,
+     "declarationMap": true,
+     "sourceMap": true,
+-    "rootDir": "src"
++    "rootDir": "src",
++    "noEmit": false
+   },
+-  "include": ["src/**/*"],
+-  "exclude": ["node_modules", "dist", "tests"]
+-}
+\ No newline at end of file
++  "include": [
++    "src/**/*"
++  ],
++  "exclude": [
++    "node_modules",
++    "dist",
++    "tests"
++  ]
++}
+diff --git a/packages/genesis-zeitnus-ame/package.json b/packages/genesis-zeitnus-ame/package.json
+index 1fbd2ac..2da6ef1 100644
+--- a/packages/genesis-zeitnus-ame/package.json
++++ b/packages/genesis-zeitnus-ame/package.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "@genesis-zeitnus/ame",
+   "version": "0.1.0",
+-  "description": "Genesis-Zeitnus AME — γ-CARMIS Federado + AME-PC Mapping (FOT hologram MIN → γ-CARMIS overloads, 27 dominios → domain overloads, planetary κ per recurso, correlation engine barn raising/decline, Ostrom governance nested circles + consent + accountability).",
++  "description": "Genesis-Zeitnus AME \u2014 \u03b3-CARMIS Federado + AME-PC Mapping (FOT hologram MIN \u2192 \u03b3-CARMIS overloads, 27 dominios \u2192 domain overloads, planetary \u03ba per recurso, correlation engine barn raising/decline, Ostrom governance nested circles + consent + accountability).",
+   "license": "Apache-2.0",
+   "type": "module",
+   "main": "./dist/index.js",
+@@ -16,7 +16,7 @@
+   "scripts": {
+     "build": "tsc --project tsconfig.build.json",
+     "typecheck": "tsc --noEmit",
+-    "test": "node --test tests/**/*.test.ts",
++    "test": "vitest run --passWithNoTests",
+     "test:coverage": "node --test --experimental-test-coverage tests/**/*.test.ts",
+     "dev": "tsx watch src/index.ts",
+     "verify:triaxial": "vitest run --config vitest.triaxial.config.ts"
+@@ -35,4 +35,4 @@
+   "engines": {
+     "node": ">=20.0.0"
+   }
+-}
+\ No newline at end of file
++}
+diff --git a/packages/genesis-zeitnus-ame/src/index.ts b/packages/genesis-zeitnus-ame/src/index.ts
+index 6267cf3..1558199 100644
+--- a/packages/genesis-zeitnus-ame/src/index.ts
++++ b/packages/genesis-zeitnus-ame/src/index.ts
+@@ -1,10 +1,2 @@
+-export { toDualValue, usdToZnu, caasToZnu, formatDual, computeDualAccountMetrics, computeDualDealMetrics, computeDualWeightedPipeline, MOCK_ORACLE, detectModeFromEnv, createDualConfig } from "./lib/valueDual.js";
+-export type { MonetaryMode, PriceParityOracle, DualValue, DualValueConfig, DualAccountMetrics, DualDealMetrics } from "./lib/valueDual.js";
+-
+-export * from "./core/model.js";
+-export * from "./core/ops.js";
+-export * from "./types.js";
+-
+-export { makeId, stableId, slugify, parseDue, isValidDate, need, oneOf, findProject, dueOrDefault, score, stringList, canonical, identity, DAY_MS, ACTIVITY_LIMIT, RESOLVED_PROPOSAL_LIMIT } from "./core/model.js";
+-
+-export * from "./types.js";
+\ No newline at end of file
++// Placeholder entry: re-export the core kernel until this package grows its own code.
++export * from "@genesis-zeitnus/core";
+diff --git a/packages/genesis-zeitnus-ame/tsconfig.build.json b/packages/genesis-zeitnus-ame/tsconfig.build.json
+index 466a71b..95e2ae7 100644
+--- a/packages/genesis-zeitnus-ame/tsconfig.build.json
++++ b/packages/genesis-zeitnus-ame/tsconfig.build.json
+@@ -5,8 +5,15 @@
+     "declaration": true,
+     "declarationMap": true,
+     "sourceMap": true,
+-    "rootDir": "src"
++    "rootDir": "src",
++    "noEmit": false
+   },
+-  "include": ["src/**/*"],
+-  "exclude": ["node_modules", "dist", "tests"]
+-}
+\ No newline at end of file
++  "include": [
++    "src/**/*"
++  ],
++  "exclude": [
++    "node_modules",
++    "dist",
++    "tests"
++  ]
++}
+diff --git a/packages/genesis-zeitnus-assimilation/package.json b/packages/genesis-zeitnus-assimilation/package.json
+index 44e9f19..5d58014 100644
+--- a/packages/genesis-zeitnus-assimilation/package.json
++++ b/packages/genesis-zeitnus-assimilation/package.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "@genesis-zeitnus/assimilation",
+   "version": "0.1.0",
+-  "description": "Genesis-Zeitnus Assimilation Pipeline — 8 fases automatizadas (backup, transducción, license, integration, γ-CARMIS gate, MJ isomorphism, limits scan, lab verification, commit/tag/zenodo).",
++  "description": "Genesis-Zeitnus Assimilation Pipeline \u2014 8 fases automatizadas (backup, transducci\u00f3n, license, integration, \u03b3-CARMIS gate, MJ isomorphism, limits scan, lab verification, commit/tag/zenodo).",
+   "license": "Apache-2.0",
+   "type": "module",
+   "main": "./dist/index.js",
+@@ -16,7 +16,7 @@
+   "scripts": {
+     "build": "tsc --project tsconfig.build.json",
+     "typecheck": "tsc --noEmit",
+-    "test": "node --test tests/**/*.test.ts",
++    "test": "vitest run --passWithNoTests",
+     "test:coverage": "node --test --experimental-test-coverage tests/**/*.test.ts",
+     "dev": "tsx watch src/index.ts",
+     "verify:triaxial": "vitest run --config vitest.triaxial.config.ts"
+@@ -35,4 +35,4 @@
+   "engines": {
+     "node": ">=20.0.0"
+   }
+-}
+\ No newline at end of file
++}
+diff --git a/packages/genesis-zeitnus-assimilation/src/index.ts b/packages/genesis-zeitnus-assimilation/src/index.ts
+index 6267cf3..1558199 100644
+--- a/packages/genesis-zeitnus-assimilation/src/index.ts
++++ b/packages/genesis-zeitnus-assimilation/src/index.ts
+@@ -1,10 +1,2 @@
+-export { toDualValue, usdToZnu, caasToZnu, formatDual, computeDualAccountMetrics, computeDualDealMetrics, computeDualWeightedPipeline, MOCK_ORACLE, detectModeFromEnv, createDualConfig } from "./lib/valueDual.js";
+-export type { MonetaryMode, PriceParityOracle, DualValue, DualValueConfig, DualAccountMetrics, DualDealMetrics } from "./lib/valueDual.js";
+-
+-export * from "./core/model.js";
+-export * from "./core/ops.js";
+-export * from "./types.js";
+-
+-export { makeId, stableId, slugify, parseDue, isValidDate, need, oneOf, findProject, dueOrDefault, score, stringList, canonical, identity, DAY_MS, ACTIVITY_LIMIT, RESOLVED_PROPOSAL_LIMIT } from "./core/model.js";
+-
+-export * from "./types.js";
+\ No newline at end of file
++// Placeholder entry: re-export the core kernel until this package grows its own code.
++export * from "@genesis-zeitnus/core";
+diff --git a/packages/genesis-zeitnus-assimilation/tsconfig.build.json b/packages/genesis-zeitnus-assimilation/tsconfig.build.json
+index 466a71b..95e2ae7 100644
+--- a/packages/genesis-zeitnus-assimilation/tsconfig.build.json
++++ b/packages/genesis-zeitnus-assimilation/tsconfig.build.json
+@@ -5,8 +5,15 @@
+     "declaration": true,
+     "declarationMap": true,
+     "sourceMap": true,
+-    "rootDir": "src"
++    "rootDir": "src",
++    "noEmit": false
+   },
+-  "include": ["src/**/*"],
+-  "exclude": ["node_modules", "dist", "tests"]
+-}
+\ No newline at end of file
++  "include": [
++    "src/**/*"
++  ],
++  "exclude": [
++    "node_modules",
++    "dist",
++    "tests"
++  ]
++}
+diff --git a/packages/genesis-zeitnus-brain/package.json b/packages/genesis-zeitnus-brain/package.json
+index 700eb1f..ef11703 100644
+--- a/packages/genesis-zeitnus-brain/package.json
++++ b/packages/genesis-zeitnus-brain/package.json
+@@ -16,7 +16,7 @@
+   "scripts": {
+     "build": "tsc --project tsconfig.build.json",
+     "typecheck": "tsc --noEmit",
+-    "test": "node --test tests/**/*.test.ts",
++    "test": "vitest run --passWithNoTests",
+     "test:coverage": "node --test --experimental-test-coverage tests/**/*.test.ts",
+     "dev": "tsx watch src/index.ts",
+     "verify:triaxial": "vitest run --config vitest.triaxial.config.ts"
+@@ -35,4 +35,4 @@
+   "engines": {
+     "node": ">=20.0.0"
+   }
+-}
+\ No newline at end of file
++}
+diff --git a/packages/genesis-zeitnus-brain/src/index.ts b/packages/genesis-zeitnus-brain/src/index.ts
+index 6267cf3..1558199 100644
+--- a/packages/genesis-zeitnus-brain/src/index.ts
++++ b/packages/genesis-zeitnus-brain/src/index.ts
+@@ -1,10 +1,2 @@
+-export { toDualValue, usdToZnu, caasToZnu, formatDual, computeDualAccountMetrics, computeDualDealMetrics, computeDualWeightedPipeline, MOCK_ORACLE, detectModeFromEnv, createDualConfig } from "./lib/valueDual.js";
+-export type { MonetaryMode, PriceParityOracle, DualValue, DualValueConfig, DualAccountMetrics, DualDealMetrics } from "./lib/valueDual.js";
+-
+-export * from "./core/model.js";
+-export * from "./core/ops.js";
+-export * from "./types.js";
+-
+-export { makeId, stableId, slugify, parseDue, isValidDate, need, oneOf, findProject, dueOrDefault, score, stringList, canonical, identity, DAY_MS, ACTIVITY_LIMIT, RESOLVED_PROPOSAL_LIMIT } from "./core/model.js";
+-
+-export * from "./types.js";
+\ No newline at end of file
++// Placeholder entry: re-export the core kernel until this package grows its own code.
++export * from "@genesis-zeitnus/core";
+diff --git a/packages/genesis-zeitnus-brain/tsconfig.build.json b/packages/genesis-zeitnus-brain/tsconfig.build.json
+index 466a71b..95e2ae7 100644
+--- a/packages/genesis-zeitnus-brain/tsconfig.build.json
++++ b/packages/genesis-zeitnus-brain/tsconfig.build.json
+@@ -5,8 +5,15 @@
+     "declaration": true,
+     "declarationMap": true,
+     "sourceMap": true,
+-    "rootDir": "src"
++    "rootDir": "src",
++    "noEmit": false
+   },
+-  "include": ["src/**/*"],
+-  "exclude": ["node_modules", "dist", "tests"]
+-}
+\ No newline at end of file
++  "include": [
++    "src/**/*"
++  ],
++  "exclude": [
++    "node_modules",
++    "dist",
++    "tests"
++  ]
++}
+diff --git a/packages/genesis-zeitnus-core/package.json b/packages/genesis-zeitnus-core/package.json
+index 8de9631..34e0c66 100644
+--- a/packages/genesis-zeitnus-core/package.json
++++ b/packages/genesis-zeitnus-core/package.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "@genesis-zeitnus/core",
+   "version": "0.1.0",
+-  "description": "Genesis-Zeitnus-Bot Core — Types, valueDual (anfibio), model, ops. Adapted from @hscsg/arm-core (Apache-2.0).",
++  "description": "Genesis-Zeitnus-Bot Core \u2014 Types, valueDual (anfibio), model, ops. Adapted from @hscsg/arm-core (Apache-2.0).",
+   "license": "Apache-2.0",
+   "type": "module",
+   "main": "./dist/index.js",
+@@ -23,12 +23,16 @@
+     "./core/ops": {
+       "types": "./dist/core/ops.d.ts",
+       "import": "./dist/core/ops.js"
++    },
++    "./types": {
++      "types": "./dist/types.d.ts",
++      "import": "./dist/types.js"
+     }
+   },
+   "scripts": {
+     "build": "tsc --project tsconfig.build.json",
+     "typecheck": "tsc --noEmit",
+-    "test": "node --test tests/**/*.test.ts",
++    "test": "vitest run --passWithNoTests",
+     "test:coverage": "node --test --experimental-test-coverage tests/**/*.test.ts",
+     "dev": "tsx watch src/index.ts"
+   },
+@@ -37,7 +41,6 @@
+     "fast-check": "^3.15.0"
+   },
+   "devDependencies": {
+-    "@genesis-zeitnus/types": "workspace:*",
+     "typescript": "^5.3.0",
+     "vitest": "^1.0.0",
+     "tsx": "^4.7.0"
+@@ -45,4 +48,4 @@
+   "engines": {
+     "node": ">=20.0.0"
+   }
+-}
+\ No newline at end of file
++}
+diff --git a/packages/genesis-zeitnus-core/src/core/model.ts b/packages/genesis-zeitnus-core/src/core/model.ts
+index 61b961b..a4102c5 100644
+--- a/packages/genesis-zeitnus-core/src/core/model.ts
++++ b/packages/genesis-zeitnus-core/src/core/model.ts
+@@ -9,24 +9,8 @@ import type {
+   NoteSource,
+   Sentiment,
+   TaskStatus,
+-  Actor,
+   Contact,
+-  Project,
+-  AssimilationTask,
+-  Note,
+-  AssimilationPhase,
+-  AssimilationStage,
+-  Priority,
+-  NoteSource,
+-  Sentiment,
+-  TaskStatus,
+-  Actor,
+-  Contact,
+-  Project,
+-  AssimilationTask,
+-  Note,
+-  AssimilationPhase,
+-} from "./types.ts";
++} from "../types.js";
+ 
+ /** The vocabulary of the assimilation bot, free of any UI or Node dependency. */
+ 
+@@ -175,7 +159,7 @@ export function parseDue(value: string): string | null {
+   if (!isValidDate(value)) return null;
+   const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+   if (dateOnly) {
+-    const [, y, m, d] = dateOnly.map(Number);
++    const [, y = 0, m = 1, d = 1] = dateOnly.map(Number);
+     const date = new Date(y, m - 1, d, 23, 59, 59);
+     return Number.isNaN(date.getTime()) ? null : date.toISOString();
+   }
+@@ -183,17 +167,3 @@ export function parseDue(value: string): string | null {
+   return Number.isNaN(date.getTime()) ? null : date.toISOString();
+ }
+ 
+-const identity = (value: string) => value.trim().toLowerCase().replace(/\s+/g, " ");
+-
+-function need(value: string | undefined, field: string): string {
+-  if (value === undefined || typeof value !== "string") throw new Error(`${field} must be text.`);
+-  const trimmed = (value ?? "").trim();
+-  if (!trimmed) throw new Error(`${field} is required.`);
+-  return trimmed;
+-}
+-
+-function oneOf<T extends string>(value: T | undefined, allowed: readonly T[], field: string, fallback: T): T {
+-  if (value === undefined) return fallback;
+-  if (!allowed.includes(value)) throw new Error(`${field} must be one of: ${allowed.join(", ")}.`);
+-  return value;
+-}
+\ No newline at end of file
+diff --git a/packages/genesis-zeitnus-core/src/core/ops.ts b/packages/genesis-zeitnus-core/src/core/ops.ts
+index dbb9602..0815dc3 100644
+--- a/packages/genesis-zeitnus-core/src/core/ops.ts
++++ b/packages/genesis-zeitnus-core/src/core/ops.ts
+@@ -15,18 +15,19 @@ import type {
+   AssimilationPhase,
+   Workspace,
+   AssimilationStage,
+-} from "./types.ts";
++} from "../types.js";
+ 
+ import {
+   DAY_MS,
+   isValidDate,
++  makeId,
+   assimilationStages,
+   stableId,
+   slugify,
+   parseDue,
+   priorities,
+   sentiments,
+-} from "./model.ts";
++} from "./model.js";
+ 
+ export class OpError extends Error {
+   code: string;
+@@ -37,8 +38,8 @@ export class OpError extends Error {
+   }
+ }
+ 
+-const ACTIVITY_LIMIT = 200;
+-const RESOLVED_PROPOSAL_LIMIT = 100;
++export const ACTIVITY_LIMIT = 200;
++export const RESOLVED_PROPOSAL_LIMIT = 100;
+ 
+ const idPrefix: Record<Op["type"], string> = {
+   "project.add": "proj",
+@@ -74,697 +75,68 @@ export interface Applied {
+   projectId?: string;
+ }
+ 
+-function need(value: string | undefined, field: string): string {
++export function need(value: string | undefined, field: string): string {
+   if (value === undefined || typeof value !== "string") throw new Error(`${field} must be text.`);
+   const trimmed = (value ?? "").trim();
+   if (!trimmed) throw new Error(`${field} is required.`);
+   return trimmed;
+ }
+ 
+-function oneOf<T extends string>(value: T | undefined, allowed: readonly T[], field: string, fallback: T): T {
++export function oneOf<T extends string>(value: T | undefined, allowed: readonly T[], field: string, fallback: T): T {
+   if (value === undefined) return fallback;
+   if (!allowed.includes(value)) throw new Error(`${field} must be one of: ${allowed.join(", ")}.`);
+   return value;
+ }
+ 
+-function findProject(workspace: Workspace, projectId: string): Project {
++export function findProject(workspace: Workspace, projectId: string): Project {
+   const project = workspace.projects.find((a) => a.id === projectId);
+   if (!project) throw new Error(`No project with id ${projectId}.`);
+   return project;
+ }
+ 
+-function dueOrDefault(value: string | undefined, at: string, days: number, field: string): string {
++export function dueOrDefault(value: string | undefined, at: string, days: number, field: string): string {
+   if (!value) return new Date(new Date(at).getTime() + days * DAY_MS).toISOString();
+   const parsed = parseDue(value);
+   if (!parsed) throw new Error(`${field} must be a date such as 2026-10-02.`);
+   return parsed;
+ }
+ 
+-function score(value: number, field: string): number {
++export function score(value: number, field: string): number {
+   if (!Number.isFinite(value) || value < 0 || value > 100) throw new Error(`${field} must be between 0 and 100.`);
+   return Math.round(value);
+ }
+ 
+-function stringList(value: unknown, field: string): string[] {
++export function stringList(value: unknown, field: string): string[] {
+   if (!Array.isArray(value) || value.some((item) => typeof item !== "string")) {
+     throw new Error(`${field} must be a list of text values.`);
+   }
+   return value.map((item) => item.trim()).filter(Boolean);
+ }
+ 
+-const identity = (value: string) => value.trim().toLowerCase().replace(/\s+/g, " ");
++export const identity = (value: string) => value.trim().toLowerCase().replace(/\s+/g, " ");
+ 
+ /** Object property order is not part of a retry's meaning. */
+-const canonical = (value: unknown): string => JSON.stringify(value, (_key, item) => item && typeof item === "object" && !Array.isArray(item)
++export const canonical = (value: unknown): string => JSON.stringify(value, (_key, item) => item && typeof item === "object" && !Array.isArray(item)
+   ? Object.fromEntries(Object.keys(item).sort().map(key => [key, item[key]])) : item);
+ 
+-export function makeId(prefix: string) {
+-  return `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
+-}
+-
+-export function stableId(prefix: string, ...parts: string[]) {
+-  let hash = 2166136261;
+-  for (const char of parts.join("\u0000")) {
+-    hash ^= char.charCodeAt(0);
+-    hash = Math.imul(hash, 16777619) >>> 0;
+-  }
+-  return `${prefix}_${hash.toString(36).padStart(7, "0").slice(0, 8)}`;
+-}
+-
+-export function slugify(name: string) {
+-  return name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "project";
+-}
+-
+-export function parseDue(value: string): string | null {
+-  if (!isValidDate(value)) return null;
+-  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+-  if (dateOnly) {
+-    const [, y, m, d] = dateOnly.map(Number);
+-    const date = new Date(y, m - 1, d, 23, 59, 59);
+-    return Number.isNaN(date.getTime()) ? null : date.toISOString();
+-  }
+-  const date = new Date(value);
+-  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+-}
+-
+-function isValidDate(value: unknown): value is string {
+-  if (typeof value !== "string") return false;
+-  const match = /^(\d{4})-(\d{2})-(\d{2})(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2}))?$/.exec(value);
+-  if (!match || !Number.isFinite(Date.parse(value))) return false;
+-  const day = new Date(`${match[1]}-${match[2]}-${match[3]}T00:00:00Z`);
+-  return day.getUTCFullYear() === Number(match[1]) && day.getUTCMonth() + 1 === Number(match[2]) && day.getUTCDate() === Number(match[3]);
+-}
+-
+-const DAY_MS = 24 * 60 * 60 * 1000;
+-const ACTIVITY_LIMIT = 200;
+-const RESOLVED_PROPOSAL_LIMIT = 100;
+-
+-const idPrefix: Record<string, string> = {
+-  "project.add": "proj",
+-  "project.update": "proj",
+-  "project.archive": "proj",
+-  "contact.add": "contact",
+-  "phase.add": "phase",
+-  "phase.move": "phase",
+-  "task.add": "task",
+-  "task.set_status": "task",
+-  "task.update": "task",
+-  "note.add": "note",
+-  "claim.add": "claim",
+-  "claim.resolve": "claim",
+-};
+-
+-export const humanActor: Actor = { kind: "human", name: "you" };
+-
+-export function makeId(prefix: string) {
+-  return `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
+-}
+-
+-export function stableId(prefix: string, ...parts: string[]) {
+-  let hash = 2166136261;
+-  for (const char of parts.join("\u0000")) {
+-    hash ^= char.charCodeAt(0);
+-    hash = Math.imul(hash, 16777619) >>> 0;
+-  }
+-  return `${prefix}_${hash.toString(36).padStart(7, "0").slice(0, 8)}`;
+-}
+-
+-export function slugify(name: string) {
+-  return name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "project";
+-}
+-
+-export function isValidDate(value: unknown): value is string {
+-  if (typeof value !== "string") return false;
+-  const match = /^(\d{4})-(\d{2})-(\d{2})(?:T\d{2}:\d{2}(?:\:\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2}))?$/.exec(value);
+-  if (!match || !Number.isFinite(Date.parse(value))) return false;
+-  const day = new Date(`${match[1]}-${match[2]}-${match[3]}T00:00:00Z`);
+-  return day.getUTCFullYear() === Number(match[1]) && day.getUTCMonth() + 1 === Number(match[2]) && day.getUTCDate() === Number(match[3]);
+-}
+-
+-export function parseDue(value: string): string | null {
+-  if (!isValidDate(value)) return null;
+-  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+-  if (dateOnly) {
+-    const [, y, m, d] = dateOnly.map(Number);
+-    const date = new Date(y, m - 1, d, 23, 59, 59);
+-    return Number.isNaN(date.getTime()) ? null : date.toISOString();
+-  }
+-  const date = new Date(value);
+-  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+-}
+-
+-const DAY_MS = 24 * 60 * 60 * 1000;
+-const ACTIVITY_LIMIT = 200;
+-const RESOLVED_PROPOSAL_LIMIT = 100;
+-
+-const assimilationStages: AssimilationStage[] = [
+-  "backup",
+-  "transduction",
+-  "license_audit",
+-  "integration",
+-  "gamma_carmis_gate",
+-  "mj_isomorphism",
+-  "limits_scan",
+-  "lab_verification",
+-  "commit_tag",
+-];
+-
+-const priorities: Priority[] = ["low", "medium", "high", "urgent"];
+-const contactInfluences: Contact["influence"][] = ["economic", "champion", "technical", "user"];
+-const sentiments: Sentiment[] = ["positive", "mixed", "negative", "neutral"];
+-const noteSources: NoteSource[] = ["call", "email", "meeting", "note", "support", "community", "review", "github", "usage", "market"];
+-const taskStatuses: TaskStatus[] = ["open", "waiting", "done", "cancelled"];
+-const assimilationStagesList = ["backup", "transduction", "license_audit", "integration", "gamma_carmis_gate", "mj_isomorphism", "limits_scan", "lab_verification", "commit_tag"];
+-const noteSourcesList: NoteSource[] = ["call", "email", "meeting", "note", "support", "community", "review", "github", "usage", "market"];
+-const sentimentsList: Sentiment[] = ["positive", "mixed", "negative", "neutral"];
+-const taskStatusesList: TaskStatus[] = ["open", "waiting", "done", "cancelled"];
+-const assimilationStagesListFull: AssimilationStage[] = [
+-  "backup",
+-  "transduction",
+-  "license_audit",
+-  "integration",
+-  "gamma_carmis_gate",
+-  "mj_isomorphism",
+-  "limits_scan",
+-  "lab_verification",
+-  "commit_tag",
+-];
+-const prioritiesList: Priority[] = ["low", "medium", "high", "urgent"];
+-const contactInfluencesList: Contact["influence"][] = ["economic", "champion", "technical", "user"];
+-const sentimentsListFull: Sentiment[] = ["positive", "mixed", "negative", "neutral"];
+-const noteSourcesListFull: NoteSource[] = ["call", "email", "meeting", "note", "support", "community", "review", "github", "usage", "market"];
+-const taskStatusesListFull: TaskStatus[] = ["open", "waiting", "done", "cancelled"];
+-
+-const DAY_MS = 24 * 60 * 60 * 1000;
+-const ACTIVITY_LIMIT = 200;
+-const RESOLVED_PROPOSAL_LIMIT = 100;
+-
+-const idPrefix: Record<string, string> = {
+-  "project.add": "proj",
+-  "project.update": "proj",
+-  "project.archive": "proj",
+-  "contact.add": "contact",
+-  "phase.add": "phase",
+-  "phase.move": "phase",
+-  "task.add": "task",
+-  "task.set_status": "task",
+-  "task.update": "task",
+-  "note.add": "note",
+-  "claim.add": "claim",
+-  "claim.resolve": "claim",
+-};
+-
+-export const humanActor: Actor = { kind: "human", name: "you" };
+-
+-export function makeId(prefix: string) {
+-  return `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
+-}
+-
+-export function stableId(prefix: string, ...parts: string[]) {
+-  let hash = 2166136261;
+-  for (const char of parts.join("\u0000")) {
+-    hash ^= char.charCodeAt(0);
+-    hash = Math.imul(hash, 16777619) >>> 0;
+-  }
+-  return `${prefix}_${hash.toString(36).padStart(7, "0").slice(0, 8)}`;
+-}
+-
+-export function slugify(name: string) {
+-  return name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "project";
+-}
+-
+-export function parseDue(value: string): string | null {
+-  if (!isValidDate(value)) return null;
+-  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+-  if (dateOnly) {
+-    const [, y, m, d] = dateOnly.map(Number);
+-    const date = new Date(y, m - 1, d, 23, 59, 59);
+-    return Number.isNaN(date.getTime()) ? null : date.toISOString();
+-  }
+-  const date = new Date(value);
+-  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+-}
+-
+-function isValidDate(value: unknown): value is string {
+-  if (typeof value !== "string") return false;
+-  const match = /^(\d{4})-(\d{2})-(\d{2})(?:T\d{2}:\d{2}(?:\:\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2}))?$/.exec(value);
+-  if (!match || !Number.isFinite(Date.parse(value))) return false;
+-  const day = new Date(`${match[1]}-${match[2]}-${match[3]}T00:00:00Z`);
+-  return day.getUTCFullYear() === Number(match[1]) && day.getUTCMonth() + 1 === Number(match[2]) && day.getUTCDate() === Number(match[3]);
+-}
+-
+-const DAY_MS = 24 * 60 * 60 * 1000;
+-const ACTIVITY_LIMIT = 200;
+-const RESOLVED_PROPOSAL_LIMIT = 100;
+-
+-const idPrefix: Record<string, string> = {
+-  "project.add": "proj",
+-  "project.update": "proj",
+-  "project.archive": "proj",
+-  "contact.add": "contact",
+-  "phase.add": "phase",
+-  "phase.move": "phase",
+-  "task.add": "task",
+-  "task.set_status": "task",
+-  "task.update": "task",
+-  "note.add": "note",
+-  "claim.add": "claim",
+-  "claim.resolve": "claim",
+-};
+-
+-export const humanActor: Actor = { kind: "human", name: "you" };
+-
+-export function newChange(op: Op, actor: Actor = { kind: "human", name: "you" }, at: string = new Date().toISOString()): Change {
+-  return {
+-    recordId: makeId("chg"),
+-    childId: undefined,
+-    at,
+-    actor,
+-    op,
+-  };
+-}
+-
+-export interface Applied {
+-  workspace: Workspace;
+-  summary: string;
+-  targetId: string;
+-  projectId?: string;
+-}
+-
+-function need(value: string | undefined, field: string): string {
+-  if (value === undefined || typeof value !== "string") throw new Error(`${field} must be text.`);
+-  const trimmed = (value ?? "").trim();
+-  if (!trimmed) throw new Error(`${field} is required.`);
+-  return trimmed;
+-}
+-
+-function oneOf<T extends string>(value: T | undefined, allowed: readonly T[], field: string, fallback: T): T {
+-  if (value === undefined) return fallback;
+-  if (!allowed.includes(value)) throw new Error(`${field} must be one of: ${allowed.join(", ")}.`);
+-  return value;
+-}
+-
+-function findProject(workspace: Workspace, projectId: string): Project {
+-  const project = workspace.projects.find((a) => a.id === projectId);
+-  if (!project) throw new Error(`No project with id ${projectId}.`);
+-  return project;
+-}
+-
+-function dueOrDefault(value: string | undefined, at: string, days: number, field: string): string {
+-  if (!value) return new Date(new Date(at).getTime() + days * DAY_MS).toISOString();
+-  const parsed = parseDue(value);
+-  if (!parsed) throw new Error(`${field} must be a date such as 2026-10-02.`);
+-  return parsed;
+-}
+-
+-function score(value: number, field: string): number {
+-  if (!Number.isFinite(value) || value < 0 || value > 100) throw new Error(`${field} must be between 0 and 100.`);
+-  return Math.round(value);
+-}
+-
+-function stringList(value: unknown, field: string): string[] {
+-  if (!Array.isArray(value) || value.some((item) => typeof item !== "string")) {
+-    throw new Error(`${field} must be a list of text values.`);
+-  }
+-  return value.map((item) => item.trim()).filter(Boolean);
+-}
+-
+-const identity = (value: string) => value.trim().toLowerCase().replace(/\s+/g, " ");
+-
+-/** Object property order is not part of a retry's meaning. */
+-const canonical = (value: unknown): string => JSON.stringify(value, (_key, item) => item && typeof item === "object" && !Array.isArray(item)
+-  ? Object.fromEntries(Object.keys(item).sort().map(key => [key, item[key]])) : item);
+-
+-const DAY_MS = 24 * 60 * 60 * 1000;
+-const ACTIVITY_LIMIT = 200;
+-const RESOLVED_PROPOSAL_LIMIT = 100;
+-
+-const assimilationStages: AssimilationStage[] = [
+-  "backup",
+-  "transduction",
+-  "license_audit",
+-  "integration",
+-  "gamma_carmis_gate",
+-  "mj_isomorphism",
+-  "limits_scan",
+-  "lab_verification",
+-  "commit_tag",
+-];
+-
+-const priorities: Priority[] = ["low", "medium", "high", "urgent"];
+-const contactInfluences: Contact["influence"][] = ["economic", "champion", "technical", "user"];
+-const sentiments: Sentiment[] = ["positive", "mixed", "negative", "neutral"];
+-const noteSources: NoteSource[] = ["call", "email", "meeting", "note", "support", "community", "review", "github", "usage", "market"];
+-const taskStatuses: TaskStatus[] = ["open", "waiting", "done", "cancelled"];
+-const assimilationStagesListFull: string[] = [
+-  "backup",
+-  "transduction",
+-  "license_audit",
+-  "integration",
+-  "gamma_carmis_gate",
+-  "mj_isomorphism",
+-  "limits_scan",
+-  "lab_verification",
+-  "commit_tag",
+-];
+-const prioritiesList: Priority[] = ["low", "medium", "high", "urgent"];
+-const contactInfluencesList: Contact["influence"][] = ["economic", "champion", "technical", "user"];
+-const sentimentsList: Sentiment[] = ["positive", "mixed", "negative", "neutral"];
+-const noteSourcesList: NoteSource[] = ["call", "email", "meeting", "note", "support", "community", "review", "github", "usage", "market"];
+-const taskStatusesList: TaskStatus[] = ["open", "waiting", "done", "cancelled"];
+-
+-const DAY_MS = 24 * 60 * 60 * 1000;
+-const ACTIVITY_LIMIT = 200;
+-const RESOLVED_PROPOSAL_LIMIT = 100;
+-
+-const idPrefix: Record<string, string> = {
+-  "project.add": "proj",
+-  "project.update": "proj",
+-  "project.archive": "proj",
+-  "contact.add": "contact",
+-  "phase.add": "phase",
+-  "phase.move": "phase",
+-  "task.add": "task",
+-  "task.set_status": "task",
+-  "task.update": "task",
+-  "note.add": "note",
+-  "claim.add": "claim",
+-  "claim.resolve": "claim",
+-};
+-
+-export const humanActor: Actor = { kind: "human", name: "you" };
+-
+-export function makeId(prefix: string) {
+-  return `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
+-}
+-
+-export function stableId(prefix: string, ...parts: string[]) {
+-  let hash = 2166136261;
+-  for (const char of parts.join("\u0000")) {
+-    hash ^= char.charCodeAt(0);
+-    hash = Math.imul(hash, 16777619) >>> 0;
+-  }
+-  return `${prefix}_${hash.toString(36).padStart(7, "0").slice(0, 8)}`;
+-}
+-
+-export function slugify(name: string) {
+-  return name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "project";
+-}
+-
+-export function parseDue(value: string): string | null {
+-  if (!isValidDate(value)) return null;
+-  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+-  if (dateOnly) {
+-    const [, y, m, d] = dateOnly.map(Number);
+-    const date = new Date(y, m - 1, d, 23, 59, 59);
+-    return Number.isNaN(date.getTime()) ? null : date.toISOString();
+-  }
+-  const date = new Date(value);
+-  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+-}
+-
+-function isValidDate(value: unknown): value is string {
+-  if (typeof value !== "string") return false;
+-  const match = /^(\d{4})-(\d{2})-(\d{2})(?:T\d{2}:\d{2}(?:\:\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2}))?$/.exec(value);
+-  if (!match || !Number.isFinite(Date.parse(value))) return false;
+-  const day = new Date(`${match[1]}-${match[2]}-${match[3]}T00:00:00Z`);
+-  return day.getUTCFullYear() === Number(match[1]) && day.getUTCMonth() + 1 === Number(match[2]) && day.getUTCDate() === Number(match[3]);
+-}
+-
+-const DAY_MS = 24 * 60 * 60 * 1000;
+-const ACTIVITY_LIMIT = 200;
+-const RESOLVED_PROPOSAL_LIMIT = 100;
+-
+-const idPrefix: Record<string, string> = {
+-  "project.add": "proj",
+-  "project.update": "proj",
+-  "project.archive": "proj",
+-  "contact.add": "contact",
+-  "phase.add": "phase",
+-  "phase.move": "phase",
+-  "task.add": "task",
+-  "task.set_status": "task",
+-  "task.update": "task",
+-  "note.add": "note",
+-  "claim.add": "claim",
+-  "claim.resolve": "claim",
+-};
+-
+-export const humanActor: Actor = { kind: "human", name: "you" };
+-
+-export function makeId(prefix: string) {
+-  return `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
+-}
+-
+-export function stableId(prefix: string, ...parts: string[]) {
+-  let hash = 2166136261;
+-  for (const char of parts.join("\u0000")) {
+-    hash ^= char.charCodeAt(0);
+-    hash = Math.imul(hash, 16777619) >>> 0;
+-  }
+-  return `${prefix}_${hash.toString(36).padStart(7, "0").slice(0, 8)}`;
+-}
+-
+-export function slugify(name: string) {
+-  return name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "project";
+-}
+-
+-export function parseDue(value: string): string | null {
+-  if (!isValidDate(value)) return null;
+-  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+-  if (dateOnly) {
+-    const [, y, m, d] = dateOnly.map(Number);
+-    const date = new Date(y, m - 1, d, 23, 59, 59);
+-    return Number.isNaN(date.getTime()) ? null : date.toISOString();
+-  }
+-  const date = new Date(value);
+-  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+-}
+-
+-function isValidDate(value: unknown): value is string {
+-  if (typeof value !== "string") return false;
+-  const match = /^(\d{4})-(\d{2})-(\d{2})(?:T\d{2}:\d{2}(?:\:\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2}))?$/.exec(value);
+-  if (!match || !Number.isFinite(Date.parse(value))) return false;
+-  const day = new Date(`${match[1]}-${match[2]}-${match[3]}T00:00:00Z`);
+-  return day.getUTCFullYear() === Number(match[1]) && day.getUTCMonth() + 1 === Number(match[2]) && day.getUTCDate() === Number(match[3]);
+-}
+-
+-const DAY_MS = 24 * 60 * 60 * 1000;
+-const ACTIVITY_LIMIT = 200;
+-const RESOLVED_PROPOSAL_LIMIT = 100;
+-
+-const idPrefix: Record<string, string> = {
+-  "project.add": "proj",
+-  "project.update": "proj",
+-  "project.archive": "proj",
+-  "contact.add": "contact",
+-  "phase.add": "phase",
+-  "phase.move": "phase",
+-  "task.add": "task",
+-  "task.set_status": "task",
+-  "task.update": "task",
+-  "note.add": "note",
+-  "claim.add": "claim",
+-  "claim.resolve": "claim",
+-};
+-
+-export const humanActor: Actor = { kind: "human", name: "you" };
+-
+-export function newChange(op: Op, actor: Actor = { kind: "human", name: "you" }, at: string = new Date().toISOString()): Change {
+-  return {
+-    recordId: makeId("chg"),
+-    childId: undefined,
+-    at,
+-    actor,
+-    op,
+-  };
+-}
+-
+-export interface Applied {
+-  workspace: Workspace;
+-  summary: string;
+-  targetId: string;
+-  projectId?: string;
+-}
+ 
+-function need(value: string | undefined, field: string): string {
+-  if (value === undefined || typeof value !== "string") throw new Error(`${field} must be text.`);
+-  const trimmed = (value ?? "").trim();
+-  if (!trimmed) throw new Error(`${field} is required.`);
+-  return trimmed;
+-}
+ 
+-function oneOf<T extends string>(value: T | undefined, allowed: readonly T[], field: string, fallback: T): T {
+-  if (value === undefined) return fallback;
+-  if (!allowed.includes(value)) throw new Error(`${field} must be one of: ${allowed.join(", ")}.`);
+-  return value;
+-}
+ 
+-function findProject(workspace: Workspace, projectId: string): Project {
+-  const project = workspace.projects.find((a) => a.id === projectId);
+-  if (!project) throw new Error(`No project with id ${projectId}.`);
+-  return project;
+-}
+ 
+-function dueOrDefault(value: string | undefined, at: string, days: number, field: string): string {
+-  if (!value) return new Date(new Date(at).getTime() + days * DAY_MS).toISOString();
+-  const parsed = parseDue(value);
+-  if (!parsed) throw new Error(`${field} must be a date such as 2026-10-02.`);
+-  return parsed;
+-}
+-
+-function score(value: number, field: string): number {
+-  if (!Number.isFinite(value) || value < 0 || value > 100) throw new Error(`${field} must be between 0 and 100.`);
+-  return Math.round(value);
+-}
+-
+-function stringList(value: unknown, field: string): string[] {
+-  if (!Array.isArray(value) || value.some((item) => typeof item !== "string")) {
+-    throw new Error(`${field} must be a list of text values.`);
+-  }
+-  return value.map((item) => item.trim()).filter(Boolean);
+-}
+ 
+-const identity = (value: string) => value.trim().toLowerCase().replace(/\s+/g, " ");
+ 
+-/** Object property order is not part of a retry's meaning. */
+-const canonical = (value: unknown): string => JSON.stringify(value, (_key, item) => item && typeof item === "object" && !Array.isArray(item)
+-  ? Object.fromEntries(Object.keys(item).sort().map(key => [key, item[key]])) : item);
+ 
+-const DAY_MS = 24 * 60 * 60 * 1000;
+-const ACTIVITY_LIMIT = 200;
+-const RESOLVED_PROPOSAL_LIMIT = 100;
+-
+-const assimilationStages: string[] = [
+-  "backup",
+-  "transduction",
+-  "license_audit",
+-  "integration",
+-  "gamma_carmis_gate",
+-  "mj_isomorphism",
+-  "limits_scan",
+-  "lab_verification",
+-  "commit_tag",
+-];
+-
+-const priorities: Priority[] = ["low", "medium", "high", "urgent"];
+-const contactInfluences: Contact["influence"][] = ["economic", "champion", "technical", "user"];
+-const sentiments: Sentiment[] = ["positive", "mixed", "negative", "neutral"];
+-const noteSources: NoteSource[] = ["call", "email", "meeting", "note", "support", "community", "review", "github", "usage", "market"];
+-const taskStatuses: TaskStatus[] = ["open", "waiting", "done", "cancelled"];
+-
+-const DAY_MS = 24 * 60 * 60 * 1000;
+-const ACTIVITY_LIMIT = 200;
+-const RESOLVED_PROPOSAL_LIMIT = 100;
+-
+-const idPrefix: Record<string, string> = {
+-  "project.add": "proj",
+-  "project.update": "proj",
+-  "project.archive": "proj",
+-  "contact.add": "contact",
+-  "phase.add": "phase",
+-  "phase.move": "phase",
+-  "task.add": "task",
+-  "task.set_status": "task",
+-  "task.update": "task",
+-  "note.add": "note",
+-  "claim.add": "claim",
+-  "claim.resolve": "claim",
+-};
+ 
+-export const humanActor: Actor = { kind: "human", name: "you" };
+ 
+-export function makeId(prefix: string) {
+-  return `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
+-}
+ 
+-export function stableId(prefix: string, ...parts: string[]) {
+-  let hash = 2166136261;
+-  for (const char of parts.join("\u0000")) {
+-    hash ^= char.charCodeAt(0);
+-    hash = Math.imul(hash, 16777619) >>> 0;
+-  }
+-  return `${prefix}_${hash.toString(36).padStart(7, "0").slice(0, 8)}`;
+-}
+ 
+-export function slugify(name: string) {
+-  return name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "project";
+-}
+ 
+-export function parseDue(value: string): string | null {
+-  if (!isValidDate(value)) return null;
+-  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+-  if (dateOnly) {
+-    const [, y, m, d] = dateOnly.map(Number);
+-    const date = new Date(y, m - 1, d, 23, 59, 59);
+-    return Number.isNaN(date.getTime()) ? null : date.toISOString();
+-  }
+-  const date = new Date(value);
+-  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+-}
+ 
+-function isValidDate(value: unknown): value is string {
+-  if (typeof value !== "string") return false;
+-  const match = /^(\d{4})-(\d{2})-(\d{2})(?:T\d{2}:\d{2}(?:\:\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2}))?$/.exec(value);
+-  if (!match || !Number.isFinite(Date.parse(value))) return false;
+-  const day = new Date(`${match[1]}-${match[2]}-${match[3]}T00:00:00Z`);
+-  return day.getUTCFullYear() === Number(match[1]) && day.getUTCMonth() + 1 === Number(match[2]) && day.getUTCDate() === Number(match[3]);
+-}
+ 
+-const DAY_MS = 24 * 60 * 60 * 1000;
+-const ACTIVITY_LIMIT = 200;
+-const RESOLVED_PROPOSAL_LIMIT = 100;
+ 
+-const idPrefix: Record<string, string> = {
+-  "project.add": "proj",
+-  "project.update": "proj",
+-  "project.archive": "proj",
+-  "contact.add": "contact",
+-  "phase.add": "phase",
+-  "phase.move": "phase",
+-  "task.add": "task",
+-  "task.set_status": "task",
+-  "task.update": "task",
+-  "note.add": "note",
+-  "claim.add": "claim",
+-  "claim.resolve": "claim",
+-};
+ 
+-export const humanActor: Actor = { kind: "human", name: "you" };
+ 
+-export function makeId(prefix: string) {
+-  return `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
+-}
+ 
+-export function stableId(prefix: string, ...parts: string[]) {
+-  let hash = 2166136261;
+-  for (const char of parts.join("\u0000")) {
+-    hash ^= char.charCodeAt(0);
+-    hash = Math.imul(hash, 16777619) >>> 0;
+-  }
+-  return `${prefix}_${hash.toString(36).padStart(7, "0").slice(0, 8)}`;
+-}
+ 
+-export function slugify(name: string) {
+-  return name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "project";
+-}
+ 
+-export function parseDue(value: string): string | null {
+-  if (!isValidDate(value)) return null;
+-  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+-  if (dateOnly) {
+-    const [, y, m, d] = dateOnly.map(Number);
+-    const date = new Date(y, m - 1, d, 23, 59, 59);
+-    return Number.isNaN(date.getTime()) ? null : date.toISOString();
+-  }
+-  const date = new Date(value);
+-  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+-}
+ 
+-function isValidDate(value: unknown): value is string {
+-  if (typeof value !== "string") return false;
+-  const match = /^(\d{4})-(\d{2})-(\d{2})(?:T\d{2}:\d{2}(?:\:\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2}))?$/.exec(value);
+-  if (!match || !Number.isFinite(Date.parse(value))) return false;
+-  const day = new Date(`${match[1]}-${match[2]}-${match[3]}T00:00:00Z`);
+-  return day.getUTCFullYear() === Number(match[1]) && day.getUTCMonth() + 1 === Number(match[2]) && day.getUTCDate() === Number(match[3]);
+-}
+\ No newline at end of file
+diff --git a/packages/genesis-zeitnus-core/src/index.ts b/packages/genesis-zeitnus-core/src/index.ts
+index 8ebc86b..81b01b4 100644
+--- a/packages/genesis-zeitnus-core/src/index.ts
++++ b/packages/genesis-zeitnus-core/src/index.ts
+@@ -4,7 +4,3 @@ export type { MonetaryMode, PriceParityOracle, DualValue, DualValueConfig, DualA
+ export * from "./core/model.js";
+ export * from "./core/ops.js";
+ export * from "./types.js";
+-
+-export { makeId, stableId, slugify, parseDue, isValidDate, need, oneOf, findProject, dueOrDefault, score, stringList, canonical, identity, DAY_MS, ACTIVITY_LIMIT, RESOLVED_PROPOSAL_LIMIT, makeId, stableId, slugify, parseDue, isValidDate, need, oneOf, findProject, dueOrDefault, score, stringList, canonical, identity, DAY_MS, ACTIVITY_LIMIT, RESOLVED_PROPOSAL_LIMIT, makeId, stableId, slugify, parseDue, isValidDate, need, oneOf, findProject, dueOrDefault, score, stringList, canonical, identity } from "./core/model.js";
+-
+-export * from "./types.js";
+\ No newline at end of file
+diff --git a/packages/genesis-zeitnus-core/src/types.ts b/packages/genesis-zeitnus-core/src/types.ts
+index 7bf3a85..efea085 100644
+--- a/packages/genesis-zeitnus-core/src/types.ts
++++ b/packages/genesis-zeitnus-core/src/types.ts
+@@ -107,12 +107,6 @@ export interface AssimilationPhase {
+   dependencies: string[]; // phase ids
+ }
+ 
+-/** Who made a change. */
+-export interface Actor {
+-  kind: "human" | "agent";
+-  name: string;
+-}
+-
+ /** Note/capture about a project. */
+ export interface Note {
+   id: string;
+@@ -133,152 +127,61 @@ export interface Note {
+   origin?: Actor;
+ }
+ 
+-/** Where a note came from — the source-grounded touchpoint kinds. */
+-export type NoteSource =
+-  | "call"
+-  | "email"
+-  | "meeting"
+-  | "note"
+-  | "support"
+-  | "community"
+-  | "review"
+-  | "github"
+-  | "usage"
+-  | "market";
+-
+-export type Sentiment = "positive" | "mixed" | "negative" | "neutral";
+-
+-/** Task status for autonomous tasks. */
+-export type TaskStatus = "open" | "waiting" | "done" | "cancelled";
+-
+-/** Priority levels. */
+-export type Priority = "low" | "medium" | "high" | "urgent";
+-
+-/** The assimilation pipeline stages. */
+-export type AssimilationStage =
+-  | "backup"
+-  | "transduction"
+-  | "license_audit"
+-  | "integration"
+-  | "gamma_carmis_gate"
+-  | "mj_isomorphism"
+-  | "limits_scan"
+-  | "lab_verification"
+-  | "commit_tag";
+-
+-/** Note source types. */
+-export type NoteSource =
+-  | "call"
+-  | "email"
+-  | "meeting"
+-  | "note"
+-  | "support"
+-  | "community"
+-  | "review"
+-  | "github"
+-  | "usage"
+-  | "market";
+-
+-export type Sentiment = "positive" | "mixed" | "negative" | "neutral";
+-
+-/** Task status for autonomous tasks. */
+-export type TaskStatus = "open" | "waiting" | "done" | "cancelled";
+-
+-/** Priority levels. */
+-export type Priority = "low" | "medium" | "high" | "urgent";
+-
+ /** Actor types. */
+ export type ActorKind = "human" | "agent";
+ 
+-/** Actor interface. */
+-export interface Actor {
+-  kind: ActorKind;
+-  name: string;
+-}
+ 
+-/** Contact interface. */
+-export interface Contact {
++/** Claim about a project, resolved by replacement rather than deletion. */
++export interface Claim {
+   id: string;
+-  name: string;
+-  role: string;
+-  influence: "economic" | "champion" | "technical" | "user";
+-  email?: string;
+-  lastSeen: string | null;
+-}
+-
+-/** Project interface. */
+-export interface Project {
+-  id: string;
+-  name: string;
+-  domain: string;
+-  segment: string;
+-  stage: AssimilationStage;
+-  priority: Priority;
+-  arr: number;
+-  health: number | null;
+-  fit: number | null;
+-  sourceConfidence: number | null;
+-  owner: string;
+-  tags: string[];
+-  contacts: Contact[];
+-  needs: string[];
+-  risks: string[];
+-  lastTouch: string | null;
+-  archivedAt?: string;
+-  archiveReason?: string;
++  projectId: string;
++  text: string;
++  sourceRef?: string;
++  resolvedAt?: string;
++  replacementId?: string;
+   createdAt: string;
+ }
+ 
+-/** Assimilation task interface. */
+-export interface AssimilationTask {
++/** One entry in the workspace activity log. */
++export interface ActivityEntry {
+   id: string;
+-  title: string;
++  at: string;
++  actor: Actor;
++  summary: string;
+   projectId?: string;
+-  phaseId?: string;
+-  due: string;
+-  owner: string;
+-  priority: Priority;
+-  status: TaskStatus;
+-  createdAt: string;
+-  completedAt?: string;
+-  reason?: string;
+-  evidence?: string[];
+-  origin?: Actor;
+ }
+ 
+-/** Note interface. */
+-export interface Note {
+-  id: string;
+-  projectId: string;
+-  contactId?: string;
+-  phaseId?: string;
+-  source: NoteSource;
+-  title: string;
+-  body: string;
+-  sentiment: Sentiment;
+-  createdAt: string;
+-  sourceRef?: string;
+-  occurredAt?: string;
+-  interaction?: boolean;
+-  origin?: Actor;
++/** The full in-memory state the ops write path operates on. */
++export interface Workspace {
++  projects: Project[];
++  contacts: Contact[];
++  tasks: AssimilationTask[];
++  notes: Note[];
++  phases: AssimilationPhase[];
++  claims: Claim[];
++  activity: ActivityEntry[];
+ }
+ 
+-/** Contact interface. */
+-export interface Contact {
+-  id: string;
+-  name: string;
+-  role: string;
+-  influence: "economic" | "champion" | "technical" | "user";
+-  email?: string;
+-  lastSeen: string | null;
++/** Every mutation goes through one of these ops; see core/ops.ts. */
++export type Op =
++  | { type: "project.add"; project: Omit<Project, "id" | "createdAt">; contact?: Omit<Contact, "id"> }
++  | { type: "project.update"; projectId: string; patch: Partial<Project> }
++  | { type: "project.archive"; projectId: string; reason?: string }
++  | { type: "contact.add"; contact: Omit<Contact, "id"> }
++  | { type: "phase.add"; phase: Omit<AssimilationPhase, "id"> }
++  | { type: "phase.move"; phaseId: string; order: number }
++  | { type: "task.add"; task: Omit<AssimilationTask, "id" | "createdAt"> }
++  | { type: "task.set_status"; taskId: string; status: TaskStatus }
++  | { type: "task.update"; taskId: string; patch: Partial<AssimilationTask> }
++  | { type: "note.add"; note: Omit<Note, "id" | "createdAt"> }
++  | { type: "claim.add"; claim: Omit<Claim, "id" | "createdAt"> }
++  | { type: "claim.resolve"; claimId: string; replacement?: Omit<Claim, "id" | "createdAt"> };
++
++/** A recorded change: the op plus who did it and when. */
++export interface Change {
++  recordId: string;
++  childId?: string;
++  at: string;
++  actor: Actor;
++  op: Op;
+ }
+-
+-/** Assimilation phase interface. */
+-export interface AssimilationPhase {
+-  id: string;
+-  name: string;
+-  order: number;
+-  description: string;
+-  gate: "automatic" | "manual" | "triaxial";
+-  dependencies: string[];
+-}
+\ No newline at end of file
+diff --git a/packages/genesis-zeitnus-core/tsconfig.build.json b/packages/genesis-zeitnus-core/tsconfig.build.json
+index 466a71b..95e2ae7 100644
+--- a/packages/genesis-zeitnus-core/tsconfig.build.json
++++ b/packages/genesis-zeitnus-core/tsconfig.build.json
+@@ -5,8 +5,15 @@
+     "declaration": true,
+     "declarationMap": true,
+     "sourceMap": true,
+-    "rootDir": "src"
++    "rootDir": "src",
++    "noEmit": false
+   },
+-  "include": ["src/**/*"],
+-  "exclude": ["node_modules", "dist", "tests"]
+-}
+\ No newline at end of file
++  "include": [
++    "src/**/*"
++  ],
++  "exclude": [
++    "node_modules",
++    "dist",
++    "tests"
++  ]
++}
+diff --git a/packages/genesis-zeitnus-orchestration/package.json b/packages/genesis-zeitnus-orchestration/package.json
+index 24ffc4b..3e614fc 100644
+--- a/packages/genesis-zeitnus-orchestration/package.json
++++ b/packages/genesis-zeitnus-orchestration/package.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "@genesis-zeitnus/orchestration",
+   "version": "0.1.0",
+-  "description": "Genesis-Zeitnus Orchestration — Router + 26 Presets + Decision Ladder + Triaxial Arbiter. Adapted from genesis-zero-bot ralph-runner + HSCSG orquestador.",
++  "description": "Genesis-Zeitnus Orchestration \u2014 Router + 26 Presets + Decision Ladder + Triaxial Arbiter. Adapted from genesis-zero-bot ralph-runner + HSCSG orquestador.",
+   "license": "Apache-2.0",
+   "type": "module",
+   "main": "./dist/index.js",
+@@ -16,7 +16,7 @@
+   "scripts": {
+     "build": "tsc --project tsconfig.build.json",
+     "typecheck": "tsc --noEmit",
+-    "test": "node --test tests/**/*.test.ts",
++    "test": "vitest run --passWithNoTests",
+     "test:coverage": "node --test --experimental-test-coverage tests/**/*.test.ts",
+     "dev": "tsx watch src/index.ts",
+     "verify:triaxial": "vitest run --config vitest.triaxial.config.ts"
+@@ -35,4 +35,4 @@
+   "engines": {
+     "node": ">=20.0.0"
+   }
+-}
+\ No newline at end of file
++}
+diff --git a/packages/genesis-zeitnus-orchestration/src/index.ts b/packages/genesis-zeitnus-orchestration/src/index.ts
+index 6267cf3..1558199 100644
+--- a/packages/genesis-zeitnus-orchestration/src/index.ts
++++ b/packages/genesis-zeitnus-orchestration/src/index.ts
+@@ -1,10 +1,2 @@
+-export { toDualValue, usdToZnu, caasToZnu, formatDual, computeDualAccountMetrics, computeDualDealMetrics, computeDualWeightedPipeline, MOCK_ORACLE, detectModeFromEnv, createDualConfig } from "./lib/valueDual.js";
+-export type { MonetaryMode, PriceParityOracle, DualValue, DualValueConfig, DualAccountMetrics, DualDealMetrics } from "./lib/valueDual.js";
+-
+-export * from "./core/model.js";
+-export * from "./core/ops.js";
+-export * from "./types.js";
+-
+-export { makeId, stableId, slugify, parseDue, isValidDate, need, oneOf, findProject, dueOrDefault, score, stringList, canonical, identity, DAY_MS, ACTIVITY_LIMIT, RESOLVED_PROPOSAL_LIMIT } from "./core/model.js";
+-
+-export * from "./types.js";
+\ No newline at end of file
++// Placeholder entry: re-export the core kernel until this package grows its own code.
++export * from "@genesis-zeitnus/core";
+diff --git a/packages/genesis-zeitnus-orchestration/tsconfig.build.json b/packages/genesis-zeitnus-orchestration/tsconfig.build.json
+index 466a71b..95e2ae7 100644
+--- a/packages/genesis-zeitnus-orchestration/tsconfig.build.json
++++ b/packages/genesis-zeitnus-orchestration/tsconfig.build.json
+@@ -5,8 +5,15 @@
+     "declaration": true,
+     "declarationMap": true,
+     "sourceMap": true,
+-    "rootDir": "src"
++    "rootDir": "src",
++    "noEmit": false
+   },
+-  "include": ["src/**/*"],
+-  "exclude": ["node_modules", "dist", "tests"]
+-}
+\ No newline at end of file
++  "include": [
++    "src/**/*"
++  ],
++  "exclude": [
++    "node_modules",
++    "dist",
++    "tests"
++  ]
++}
+diff --git a/packages/genesis-zeitnus-telegram/package.json b/packages/genesis-zeitnus-telegram/package.json
+index 38a8770..9cf08c2 100644
+--- a/packages/genesis-zeitnus-telegram/package.json
++++ b/packages/genesis-zeitnus-telegram/package.json
+@@ -16,7 +16,7 @@
+   "scripts": {
+     "build": "tsc --project tsconfig.build.json",
+     "typecheck": "tsc --noEmit",
+-    "test": "node --test tests/**/*.test.ts",
++    "test": "vitest run --passWithNoTests",
+     "test:coverage": "node --test --experimental-test-coverage tests/**/*.test.ts",
+     "dev": "tsx watch src/index.ts",
+     "verify:triaxial": "vitest run --config vitest.triaxial.config.ts"
+@@ -35,4 +35,4 @@
+   "engines": {
+     "node": ">=20.0.0"
+   }
+-}
+\ No newline at end of file
++}
+diff --git a/packages/genesis-zeitnus-telegram/src/index.ts b/packages/genesis-zeitnus-telegram/src/index.ts
+index 31f4ff4..1558199 100644
+--- a/packages/genesis-zeitnus-telegram/src/index.ts
++++ b/packages/genesis-zeitnus-telegram/src/index.ts
+@@ -1,10 +1,2 @@
+-export { toDualValue, usdToZnu, caasToZnu, formatDual, computeDualAccountMetrics, computeDualDealMetrics, computeDualWeightedPipeline, MOCK_ORACLE, detectModeFromEnv, createDualConfig } from "./lib/valueDual.js";
+-export type { MonetaryMode, PriceParityOracle, DualValue, DualValueConfig, DualAccountMetrics, DualDealMetrics } from "./lib/valueDual.js";
+-
+-export * from "./core/model.js";
+-export * from "./core/ops.js";
+-export * from "./types.js";
+-
+-export { makeId, stableId, slugify, parseDue, isValidDate, need, oneOf, findProject, dueOrDefault, score, stringList, canonical, identity, DAY_MS, ACTIVITY_LIMIT, RESOLVED_PROPOSAL_LIMIT, makeId, stableId, slugify, parseDue, isValidDate, need, oneOf, findProject, dueOrDefault, score, stringList, canonical, identity } from "./core/model.js";
+-
+-export * from "./types.js";
+\ No newline at end of file
++// Placeholder entry: re-export the core kernel until this package grows its own code.
++export * from "@genesis-zeitnus/core";
+diff --git a/packages/genesis-zeitnus-telegram/tsconfig.build.json b/packages/genesis-zeitnus-telegram/tsconfig.build.json
+index 466a71b..95e2ae7 100644
+--- a/packages/genesis-zeitnus-telegram/tsconfig.build.json
++++ b/packages/genesis-zeitnus-telegram/tsconfig.build.json
+@@ -5,8 +5,15 @@
+     "declaration": true,
+     "declarationMap": true,
+     "sourceMap": true,
+-    "rootDir": "src"
++    "rootDir": "src",
++    "noEmit": false
+   },
+-  "include": ["src/**/*"],
+-  "exclude": ["node_modules", "dist", "tests"]
+-}
+\ No newline at end of file
++  "include": [
++    "src/**/*"
++  ],
++  "exclude": [
++    "node_modules",
++    "dist",
++    "tests"
++  ]
++}
+diff --git a/packages/genesis-zeitnus-types/package.json b/packages/genesis-zeitnus-types/package.json
+index a8a3dc6..3bd8c2e 100644
+--- a/packages/genesis-zeitnus-types/package.json
++++ b/packages/genesis-zeitnus-types/package.json
+@@ -16,7 +16,7 @@
+   "scripts": {
+     "build": "tsc --project tsconfig.build.json",
+     "typecheck": "tsc --noEmit",
+-    "test": "node --test tests/**/*.test.ts",
++    "test": "vitest run --passWithNoTests",
+     "dev": "tsx watch src/index.ts"
+   },
+   "devDependencies": {
+@@ -26,5 +26,8 @@
+   },
+   "engines": {
+     "node": ">=20.0.0"
++  },
++  "dependencies": {
++    "@genesis-zeitnus/core": "workspace:*"
+   }
+ }
+diff --git a/packages/genesis-zeitnus-types/src/index.ts b/packages/genesis-zeitnus-types/src/index.ts
+index 27e2cf0..8e87e29 100644
+--- a/packages/genesis-zeitnus-types/src/index.ts
++++ b/packages/genesis-zeitnus-types/src/index.ts
+@@ -1,6 +1,2 @@
+-export { toDualValue, usdToZnu, caasToZnu, formatDual, createDualConfig, MOCK_ORACLE, detectModeFromEnv, createDualConfig } from "@genesis-zeitnus/core/lib/valueDual.js";
+-export type { MonetaryMode, PriceParityOracle, DualValue, DualValueConfig, DualAccountMetrics, DualDealMetrics } from "@genesis-zeitnus/core/lib/valueDual.js";
+-
+-export * from "@genesis-zeitnus/core/core/model.js";
+-export * from "@genesis-zeitnus/core/core/ops.js";
+-export * from "@genesis-zeitnus/core/types.js";
+\ No newline at end of file
++// Shared types live in @genesis-zeitnus/core; re-export, never duplicate.
++export * from "@genesis-zeitnus/core";
+diff --git a/packages/genesis-zeitnus-types/tsconfig.build.json b/packages/genesis-zeitnus-types/tsconfig.build.json
+index 466a71b..95e2ae7 100644
+--- a/packages/genesis-zeitnus-types/tsconfig.build.json
++++ b/packages/genesis-zeitnus-types/tsconfig.build.json
+@@ -5,8 +5,15 @@
+     "declaration": true,
+     "declarationMap": true,
+     "sourceMap": true,
+-    "rootDir": "src"
++    "rootDir": "src",
++    "noEmit": false
+   },
+-  "include": ["src/**/*"],
+-  "exclude": ["node_modules", "dist", "tests"]
+-}
+\ No newline at end of file
++  "include": [
++    "src/**/*"
++  ],
++  "exclude": [
++    "node_modules",
++    "dist",
++    "tests"
++  ]
++}

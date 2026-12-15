@@ -1,10 +1,6 @@
-export { toDualValue, usdToZnu, caasToZnu, formatDual, computeDualAccountMetrics, computeDualDealMetrics, computeDualWeightedPipeline, MOCK_ORACLE, detectModeFromEnv, createDualConfig } from "./lib/valueDual.js";
-export type { MonetaryMode, PriceParityOracle, DualValue, DualValueConfig, DualAccountMetrics, DualDealMetrics } from "./lib/valueDual.js";
+export { toDualValue, usdToZnu, caasToZnu, formatDual, createDualConfig, MOCK_ORACLE, detectModeFromEnv } from "./lib/valueDual";
+export type { MonetaryMode, PriceParityOracle, DualValue, DualValueConfig } from "./lib/valueDual";
 
-export * from "./core/model.js";
-export * from "./core/ops.js";
-export * from "./types.js";
+export * from "./types";
 
-export { makeId, stableId, slugify, parseDue, isValidDate, need, oneOf, findProject, dueOrDefault, score, stringList, canonical, identity, DAY_MS, ACTIVITY_LIMIT, RESOLVED_PROPOSAL_LIMIT, makeId, stableId, slugify, parseDue, isValidDate, need, oneOf, findProject, dueOrDefault, score, stringList, canonical, identity, DAY_MS, ACTIVITY_LIMIT, RESOLVED_PROPOSAL_LIMIT, makeId, stableId, slugify, parseDue, isValidDate, need, oneOf, findProject, dueOrDefault, score, stringList, canonical, identity } from "./core/model.js";
-
-export * from "./types.js";
+export { makeId, stableId, slugify, parseDue, isValidDate } from "./core/model";

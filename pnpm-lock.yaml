@@ -163,9 +163,6 @@ importers:
         specifier: ^3.22.0
         version: 3.25.76
     devDependencies:
-      '@genesis-zeitnus/types':
-        specifier: workspace:*
-        version: link:../genesis-zeitnus-types
       tsx:
         specifier: ^4.7.0
         version: 4.23.16
@@ -227,6 +224,10 @@ importers:
         version: 1.6.1(@types/node@20.19.43)
 
   packages/genesis-zeitnus-types:
+    dependencies:
+      '@genesis-zeitnus/core':
+        specifier: workspace:*
+        version: link:../genesis-zeitnus-core
     devDependencies:
       tsx:
         specifier: ^4.7.0

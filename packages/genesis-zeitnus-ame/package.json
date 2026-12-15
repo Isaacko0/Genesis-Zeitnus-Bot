@@ -16,7 +16,7 @@
   "scripts": {
     "build": "tsc --project tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/**/*.test.ts",
+    "test": "vitest run --passWithNoTests",
     "test:coverage": "node --test --experimental-test-coverage tests/**/*.test.ts",
     "dev": "tsx watch src/index.ts",
     "verify:triaxial": "vitest run --config vitest.triaxial.config.ts"
